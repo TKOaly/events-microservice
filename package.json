@@ -16,16 +16,16 @@
     "morgan": "1.12.1",
     "mysql2": "3.27.0",
     "remeda": "2.62.4",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/morgan": "^1.9.10",
-    "ts-node": "^8.6.2"
+    "tsx": "^4.23.16"
   },
   "scripts": {
     "start": "node ./dist/src/App.js",
-    "start-dev": "ts-node ./src/App.ts",
+    "start-dev": "tsx ./src/App.ts",
     "build": "tsc",
     "migrate": "knex migrate:latest"
   },
