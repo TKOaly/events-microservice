@@ -309,8 +309,13 @@ export async function getRegistrationsForCalendarEventId(
   })
 }
 
+type CalendarEventRow = Omit<CalendarEvent, 'organizer'> & {
+  price: string
+  organizer: string | null
+}
+
 function parseQueryResult(row: any): CalendarEvent {
-  const picked = pick(row, [
+  const picked = pick(row as CalendarEventRow, [
     'id',
     'name',
     'user_id',
