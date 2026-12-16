@@ -1,5 +1,8 @@
 FROM node:26-alpine
 
+# Node 26 images no longer ship yarn or corepack
+RUN npm install -g yarn@1.22.19
+
 WORKDIR /app
 COPY yarn.lock ./
 COPY package.json ./
