@@ -1,5 +1,5 @@
 import dotenv from 'dotenv'
-dotenv.config()
+dotenv.config({ quiet: true })
 import express from 'express'
 import * as calendarEventService from './services/calendarEventService'
 import morgan from 'morgan'
@@ -70,18 +70,23 @@ async function startServer(servicePort: number) {
     }
   })
 
-  app.get('/api/events/:id', authorizeRequest, async (req, res) => {
-    try {
-      const id = parseInt(req.params.id)
-      if (Number.isNaN(id)) return res.status(400).json({ error: 'Invalid ID' })
-      const event = await calendarEventService.getEventById(id)
-      if (!event) return res.status(404).json({ error: 'Not Found' })
-      return res.json(event)
-    } catch (e) {
-      console.error(e)
-      res.status(500).json({ error: 'internal server error' })
-    }
-  })
+  app.get<{ id: string }>(
+    '/api/events/:id',
+    authorizeRequest,
+    async (req, res) => {
+      try {
+        const id = parseInt(req.params.id)
+        if (Number.isNaN(id))
+          return res.status(400).json({ error: 'Invalid ID' })
+        const event = await calendarEventService.getEventById(id)
+        if (!event) return res.status(404).json({ error: 'Not Found' })
+        return res.json(event)
+      } catch (e) {
+        console.error(e)
+        res.status(500).json({ error: 'internal server error' })
+      }
+    },
+  )
 
   app.get(
     '/api/events/:id/registrations',
@@ -136,7 +141,7 @@ async function startServer(servicePort: number) {
     },
   )
 
-  app.put(
+  app.put<{ id: string }>(
     '/api/events/:id',
     express.json(),
     authorizeRequest,
